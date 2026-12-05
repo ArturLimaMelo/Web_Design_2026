@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Alimentaê</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="SignupPage">
+    <div class="main">
+        <header class="header">
+            <div class="logo">
+                <p><b>Alimentaê</b></p>
+            </div>
+            <div class="HeaderButtons">
+                <a href="index.html">Início</a>
+                <a href="comoFunciona.html">Como funciona</a>
+                <a href="parceiros.html">Parceiros</a>
+                <a href="sobreNos.html">Sobre nós</a>
+            </div>
+            <div class="DonateButton">
+                <a href="cadastro.html" class="DonateButtonActive" aria-current="page">Quero doar →</a>
+            </div>
+        </header>
+
+        <section class="SignupSection">
+
+            <div class="SignupIntro">
+                <span class="SectionLabel">CADASTRO DE ESTABELECIMENTO DOADOR</span>
+
+                <h1>Seu excedente pode virar <span>refeição</span> hoje.</h1>
+
+                <p>
+                    Crie a conta do seu estabelecimento e comece a destinar
+                    alimentos próprios para consumo a instituições de Natal
+                    que cuidam de quem mais precisa.
+                </p>
+
+                <div class="SignupBenefits">
+                    <span class="SignupBenefitsLabel">POR QUE DOAR COM O ALIMENTAÊ</span>
+                    <ul>
+                        <li>Você informa o que tem e o melhor horário para retirada.</li>
+                        <li>A gente encontra uma instituição parceira perto de você.</li>
+                        <li>Menos desperdício, mais comida na mesa de quem precisa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="SignupCard">
+                <h2>Criar conta</h2>
+                <p class="SignupCardSubtitle">Leva menos de 2 minutos. Os campos com * são obrigatórios.</p>
+
+                <form class="SignupForm" action="#">
+
+                    <div class="FormField FormFieldFull">
+                        <label for="estabelecimento">Nome do estabelecimento *</label>
+                        <input type="text" id="estabelecimento" name="estabelecimento"
+                            autocomplete="organization" placeholder="Ex.: Padaria Pão Quentinho" required>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="cnpj">CNPJ *</label>
+                        <input type="text" id="cnpj" name="cnpj" inputmode="numeric"
+                            autocomplete="off" placeholder="00.000.000/0000-00" required>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="responsavel">Nome do responsável *</label>
+                        <input type="text" id="responsavel" name="responsavel"
+                            autocomplete="name" placeholder="Como podemos te chamar?" required>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email"
+                            autocomplete="email" placeholder="contato@seuestabelecimento.com" required>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="telefone">Telefone / WhatsApp *</label>
+                        <input type="tel" id="telefone" name="telefone"
+                            autocomplete="tel" placeholder="(84) 90000-0000" required>
+                    </div>
+
+                    <div class="FormField FormFieldFull">
+                        <label for="bairro">Bairro *</label>
+                        <select id="bairro" name="bairro" autocomplete="address-level3" required>
+                            <option value="" selected disabled>Selecione o bairro do estabelecimento</option>
+                            <option>Alecrim</option>
+                            <option>Candelária</option>
+                            <option>Capim Macio</option>
+                            <option>Cidade Alta</option>
+                            <option>Lagoa Nova</option>
+                            <option>Lagoa Seca</option>
+                            <option>Neópolis</option>
+                            <option>Nova Descoberta</option>
+                            <option>Petrópolis</option>
+                            <option>Pitimbu</option>
+                            <option>Ponta Negra</option>
+                            <option>Potengi</option>
+                            <option>Redinha</option>
+                            <option>Ribeira</option>
+                            <option>Rocas</option>
+                            <option>Tirol</option>
+                            <option>Outro bairro</option>
+                        </select>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="senha">Senha *</label>
+                        <input type="password" id="senha" name="senha" minlength="8"
+                            autocomplete="new-password" aria-describedby="senhaDica" required>
+                        <small id="senhaDica" class="FormHint">Mínimo de 8 caracteres.</small>
+                    </div>
+
+                    <div class="FormField">
+                        <label for="confirmarSenha">Confirmar senha *</label>
+                        <input type="password" id="confirmarSenha" name="confirmarSenha" minlength="8"
+                            autocomplete="new-password" required>
+                    </div>
+
+                    <div class="FormCheck FormFieldFull">
+                        <input type="checkbox" id="termos" name="termos" required>
+                        <label for="termos">
+                            Li e aceito os termos de uso e a política de privacidade, e confirmo
+                            que vou doar apenas alimentos próprios para consumo.
+                        </label>
+                    </div>
+
+                    <button type="button" class="SignupButton FormFieldFull">Criar conta</button>
+
+                    <p class="SignupNotice FormFieldFull">
+                        Esta página é uma demonstração: nenhum dado é enviado ou armazenado.
+                    </p>
+                </form>
+            </div>
+
+        </section>
+
+        <footer>
+            <div class="footerBody">
+                <div class="footerText">
+                    <h5>Alimenta<span>ê</span></h5>
+                    <p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p>
+                </div>
+                <div class="Stats">
+                    <p><span><b>42</b></span><br>estabelecimentos parceiros</p>
+                    <p><span><b>18</b></span><br>instituições atendidas</p>
+                </div>
+            </div>
+            <div class="footerBottom">
+                <p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p>
+                <p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

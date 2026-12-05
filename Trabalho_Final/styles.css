@@ -79,7 +79,8 @@ body {
     background-color: var(--primary-bg-color);
 }
 
-.DonateButton button {
+.DonateButton button,
+.DonateButton a {
     background-color: var(--primary-btn-bg-color);
     font-size: 1.2rem;
     border-radius: 2rem;
@@ -87,6 +88,11 @@ body {
     color: white;
     border: none;
     cursor: pointer;
+}
+
+.DonateButton a {
+    display: inline-block;
+    text-decoration: none;
 }
 
 .body {
@@ -581,4 +587,304 @@ footer {
     padding: 0rem;
     margin: 0rem;
     color: var(--secondary-text-color-contrast);
+}
+
+/* Cadastro (mockup) */
+
+.DonateButton .DonateButtonActive {
+    background-color: var(--primary-card-bg);
+    box-shadow: 0 0 0 3px #b7dfca;
+}
+
+.SignupSection {
+    max-width: 1400px;
+    width: 100%;
+
+    margin: 4rem auto 5rem;
+    padding: 0 3rem;
+
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.SignupIntro h1 {
+    color: var(--primary-text-color);
+
+    font-size: 3rem;
+    line-height: 1.2;
+
+    max-width: 560px;
+    margin: 0.75rem 0 1.5rem;
+}
+
+.SignupIntro h1 span {
+    color: var(--primary-text-color-contrast);
+}
+
+.SignupIntro > p {
+    color: #66756c;
+
+    font-size: 1rem;
+    line-height: 1.7;
+
+    max-width: 480px;
+    margin: 0 0 2rem;
+}
+
+.SignupBenefits {
+    background-color: #f9b83e;
+    color: var(--primary-text-color);
+
+    border-radius: 2rem;
+    padding: 2rem;
+}
+
+.SignupBenefitsLabel {
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #657b55;
+}
+
+.SignupBenefits ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+
+    display: grid;
+    gap: 0.75rem;
+}
+
+.SignupBenefits li {
+    position: relative;
+    padding-left: 2rem;
+    line-height: 1.5;
+}
+
+.SignupBenefits li::before {
+    content: "✓";
+
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+
+    background-color: var(--primary-card-bg);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 0.75rem;
+}
+
+.SignupCard {
+    background-color: white;
+    border: 1px solid #dce8df;
+    border-radius: 2.5rem;
+
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px #174f3710;
+}
+
+.SignupCard h2 {
+    color: var(--primary-text-color);
+    font-size: 2rem;
+    margin: 0;
+}
+
+.SignupCardSubtitle {
+    color: #78857c;
+    font-size: 0.9rem;
+    margin: 0.5rem 0 2rem;
+}
+
+.SignupForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+}
+
+.FormFieldFull {
+    grid-column: 1 / -1;
+}
+
+.FormField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.FormField label {
+    color: var(--primary-text-color);
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.FormField input,
+.FormField select {
+    width: 100%;
+
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--primary-text-color);
+
+    background-color: var(--primary-bg-color);
+    border: 1px solid #dce8df;
+    border-radius: 1rem;
+
+    padding: 0.85rem 1rem;
+}
+
+.FormField input::placeholder {
+    color: var(--primary-card-caption);
+}
+
+.FormField input:focus,
+.FormField select:focus {
+    outline: none;
+    border-color: var(--primary-btn-bg-color);
+    box-shadow: 0 0 0 3px #b7dfca;
+}
+
+.FormHint {
+    color: #78857c;
+    font-size: 0.75rem;
+}
+
+.FormCheck {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+
+    color: #66756c;
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    margin-top: 0.5rem;
+}
+
+.FormCheck input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+    flex-shrink: 0;
+
+    accent-color: var(--primary-btn-bg-color);
+}
+
+.SignupButton {
+    background-color: var(--primary-btn-bg-color);
+    color: white;
+
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 2rem;
+    padding: 1rem 1.5rem;
+    margin-top: 0.5rem;
+
+    cursor: pointer;
+}
+
+.SignupButton:hover,
+.SignupButton:focus-visible {
+    background-color: var(--primary-card-bg);
+}
+
+.SignupButton:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px #b7dfca;
+}
+
+.SignupNotice {
+    color: #78857c;
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .SignupPage .header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .SignupPage .HeaderButtons {
+        order: 3;
+        width: 100%;
+        padding: 0;
+        flex-wrap: wrap;
+    }
+
+    .SignupPage .HeaderButtons a {
+        padding: 0.6rem 0.75rem 0.6rem 0;
+        white-space: nowrap;
+    }
+
+    .SignupPage .DonateButton a {
+        font-size: 1rem;
+    }
+
+    .SignupSection {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+
+        margin: 2rem auto 3rem;
+        padding: 0 1.5rem;
+    }
+
+    .SignupIntro h1 {
+        font-size: 2.2rem;
+    }
+
+    .SignupCard {
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .SignupForm {
+        grid-template-columns: 1fr;
+    }
+
+    .SignupPage footer {
+        padding: 0 1.5rem;
+    }
+
+    .SignupPage .footerBody,
+    .SignupPage .footerBottom {
+        flex-direction: column;
+    }
+
+    .SignupPage .footerText p {
+        font-size: 1.4rem;
+        width: 100%;
+    }
+
+    .SignupPage .Stats {
+        width: 100%;
+    }
+
+    .SignupPage .Stats p {
+        padding: 1rem 1rem 2rem 0;
+    }
+
+    .SignupPage .footerBottom {
+        gap: 0.5rem;
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .SignupPage .footerBottom p {
+        margin: 0;
+    }
 }
