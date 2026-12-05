@@ -339,6 +339,7 @@ body {
     color: white;
 
     font-size: 1.8rem;
+    text-decoration: none;
 
     display: flex;
     align-items: center;
