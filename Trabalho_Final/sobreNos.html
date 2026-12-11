@@ -1,28 +1,136 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alimentaê</title>
+    <title>Sobre nós | Alimentaê</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="main">
-        <header class="header">
+        <header class="header PortalHeader">
             <div class="logo">
                 <p><b>Alimentaê</b></p>
             </div>
-            <div class="HeaderButtons">
+            <nav class="HeaderButtons" aria-label="Navegação principal">
                 <a href="index.html">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
                 <a href="comoFunciona.html">Como funciona</a>
                 <a href="parceiros.html">Parceiros</a>
-                <a href="sobreNos.html" class="selectedPage">Sobre nós</a>
+                <a href="sobreNos.html" class="selectedPage" aria-current="page">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo">
+                <span class="UserAvatar" aria-hidden="true">V</span>
+                <span class="UserName">Visitante</span>
             </div>
             <div class="DonateButton">
                 <a href="cadastro.html">Quero doar →</a>
             </div>
         </header>
+
+        <main class="InfoPage AboutPage">
+            <section class="AboutHero">
+                <div class="AboutHeroCopy">
+                    <span class="SectionLabel">SOBRE O ALIMENTAÊ</span>
+                    <h1>Conectamos alimentos a quem pode aproveitá-los.</h1>
+                    <p>
+                        Somos uma iniciativa de conexão entre estabelecimentos com
+                        excedentes de alimentos e instituições sociais de Natal/RN.
+                        Acreditamos que cuidado e colaboração podem transformar
+                        recursos em apoio para a comunidade.
+                    </p>
+                    <a class="PageButton" href="parceiros.html">Conheça a nossa rede <span>→</span></a>
+                </div>
+                <figure class="AboutImage">
+                    <img src="images/Vegetais.jfif" alt="Vegetais frescos prontos para serem compartilhados">
+                    <figcaption>Menos desperdício. Mais comida na mesa.</figcaption>
+                </figure>
+            </section>
+
+            <section class="AboutStory">
+                <div>
+                    <span class="HighlightLabel">NOSSA IDEIA</span>
+                    <h2>Uma ponte entre o que sobra e quem precisa.</h2>
+                </div>
+                <p>
+                    Alimentos próprios para consumo podem ter um destino melhor do
+                    que o descarte. O Alimentaê facilita esse encontro: aproxima
+                    quem pode doar de instituições que conhecem as necessidades da
+                    comunidade, com atenção e responsabilidade em cada etapa.
+                </p>
+            </section>
+
+            <section class="AboutPrinciples">
+                <div class="AboutPrinciplesHeading">
+                    <span class="SectionLabel">O QUE NOS MOVE</span>
+                    <h2>Uma rede construída com propósito e cuidado.</h2>
+                </div>
+                <ul class="AboutPrincipleList">
+                    <li>
+                        <article>
+                            <span>01</span>
+                            <div>
+                                <h3>Responsabilidade</h3>
+                                <p>Tratamos cada doação com atenção às condições de consumo, armazenamento e retirada.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article>
+                            <span>02</span>
+                            <div>
+                                <h3>Colaboração</h3>
+                                <p>Aproximamos negócios, instituições e pessoas em torno de uma causa compartilhada.</p>
+                            </div>
+                        </article>
+                    </li>
+                    <li>
+                        <article>
+                            <span>03</span>
+                            <div>
+                                <h3>Compromisso local</h3>
+                                <p>Fortalecemos conexões em Natal para que os alimentos possam beneficiar a própria comunidade.</p>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="AboutCta">
+                <div>
+                    <span class="HighlightLabel">FAÇA PARTE DA MUDANÇA</span>
+                    <h2>Uma rede mais forte começa com você.</h2>
+                    <p>Seja parceiro e ajude a levar alimentos a quem precisa.</p>
+                </div>
+                <a class="CalloutLink" href="cadastro.html">Quero doar <span>→</span></a>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText">
+                    <h5>Alimenta<span>ê</span></h5>
+                    <p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p>
+                </div>
+                <div class="Stats">
+                    <p><span><b>42</b></span><br>estabelecimentos parceiros</p>
+                    <p><span><b>18</b></span><br>instituições atendidas</p>
+                </div>
+            </div>
+            <div class="footerBottom">
+                <p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p>
+                <p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p>
+            </div>
+        </footer>
     </div>
-    
 </body>
 </html>

@@ -8,20 +8,35 @@
 </head>
 <body>
     <div class="main">
-        <header class="header">
+        <header class="header PortalHeader">
             <div class="logo">
                 <p><b>Alimentaê</b></p>
             </div>
-            <div class="HeaderButtons">
-                <a href="index.html" class="selectedPage">Início</a>
+            <nav class="HeaderButtons" aria-label="Navegação principal">
+                <a href="index.html" class="selectedPage" aria-current="page">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
                 <a href="comoFunciona.html">Como funciona</a>
                 <a href="parceiros.html">Parceiros</a>
                 <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo">
+                <span class="UserAvatar" aria-hidden="true">V</span>
+                <span class="UserName">Visitante</span>
             </div>
             <div class="DonateButton">
                 <a href="cadastro.html">Quero doar →</a>
             </div>
         </header>
+        <main class="HomeContent">
         <section class="Hero">
 
         <div class="bodyText">
@@ -163,6 +178,8 @@
         </div>
 
     </section>
+
+        </main>
 
     <footer>
         <div class="footerBody">

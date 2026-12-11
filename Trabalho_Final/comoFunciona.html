@@ -1,28 +1,118 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alimentaê</title>
+    <title>Como funciona | Alimentaê</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="main">
-        <header class="header">
+        <header class="header PortalHeader">
             <div class="logo">
                 <p><b>Alimentaê</b></p>
             </div>
-            <div class="HeaderButtons">
+            <nav class="HeaderButtons" aria-label="Navegação principal">
                 <a href="index.html">Início</a>
-                <a href="comoFunciona.html" class="selectedPage">Como funciona</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
+                <a href="comoFunciona.html" class="selectedPage" aria-current="page">Como funciona</a>
                 <a href="parceiros.html">Parceiros</a>
                 <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo">
+                <span class="UserAvatar" aria-hidden="true">V</span>
+                <span class="UserName">Visitante</span>
             </div>
             <div class="DonateButton">
                 <a href="cadastro.html">Quero doar →</a>
             </div>
         </header>
+
+        <main class="InfoPage HowPage">
+            <section class="HowIntro">
+                <div class="HowIntroContent">
+                    <span class="SectionLabel">DOAÇÃO EM 3 PASSOS</span>
+                    <h1>Um caminho simples para o alimento chegar mais longe.</h1>
+                    <p>
+                        O Alimentaê aproxima estabelecimentos com alimentos excedentes
+                        de instituições de Natal/RN. Você informa o que tem disponível;
+                        a rede ajuda a encontrar um novo destino.
+                    </p>
+                    <a class="PageButton" href="cadastro.html">Quero fazer uma doação <span>→</span></a>
+                </div>
+                <aside class="HowRoute" aria-label="Etapas da doação">
+                    <span class="HowRouteLabel">O PERCURSO DA DOAÇÃO</span>
+                    <ol>
+                        <li><span>01</span><strong>Cadastro</strong></li>
+                        <li><span>02</span><strong>Conexão</strong></li>
+                        <li><span>03</span><strong>Retirada</strong></li>
+                    </ol>
+                </aside>
+            </section>
+
+            <section class="ProcessSection">
+                <div class="ProcessHeading">
+                    <span class="SectionLabel">COMO A REDE FUNCIONA</span>
+                    <h2>Da sua disponibilidade a uma nova mesa.</h2>
+                </div>
+                <div class="ProcessSteps">
+                    <article class="ProcessCard">
+                        <span class="ProcessNumber">01</span>
+                        <h3>Você cadastra</h3>
+                        <p>Informe quais alimentos estão disponíveis, a quantidade e o melhor horário para retirada.</p>
+                    </article>
+                    <article class="ProcessCard">
+                        <span class="ProcessNumber">02</span>
+                        <h3>A gente conecta</h3>
+                        <p>Encontramos uma instituição parceira próxima e alinhamos os detalhes da doação.</p>
+                    </article>
+                    <article class="ProcessCard">
+                        <span class="ProcessNumber">03</span>
+                        <h3>A doação chega</h3>
+                        <p>O alimento é recolhido e segue para quem pode aproveitá-lo com cuidado e responsabilidade.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="SafetyPanel">
+                <div>
+                    <span class="HighlightLabel">DOAR COM RESPONSABILIDADE</span>
+                    <h2>O cuidado também faz parte da doação.</h2>
+                    <p>Confira as condições do alimento antes de disponibilizá-lo à rede.</p>
+                </div>
+                <ul>
+                    <li>Próprio para consumo</li>
+                    <li>Bem acondicionado</li>
+                    <li>Dentro do prazo de validade</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText">
+                    <h5>Alimenta<span>ê</span></h5>
+                    <p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p>
+                </div>
+                <div class="Stats">
+                    <p><span><b>42</b></span><br>estabelecimentos parceiros</p>
+                    <p><span><b>18</b></span><br>instituições atendidas</p>
+                </div>
+            </div>
+            <div class="footerBottom">
+                <p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p>
+                <p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p>
+            </div>
+        </footer>
     </div>
-    
 </body>
 </html>

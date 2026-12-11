@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Alimentaê</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main">
+        <header class="header PortalHeader">
+            <div class="logo"><p><b>Alimentaê</b></p></div>
+            <nav class="HeaderButtons" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
+                <a href="comoFunciona.html">Como funciona</a>
+                <a href="parceiros.html">Parceiros</a>
+                <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html" class="selectedPage" aria-current="page">Contato</a>
+            </nav>
+            <div class="UserInfo"><span class="UserAvatar" aria-hidden="true">V</span><span class="UserName">Visitante</span></div>
+            <div class="DonateButton"><a href="cadastro.html">Quero doar →</a></div>
+        </header>
+
+        <main class="ContactPage">
+            <section class="PageIntro">
+                <span class="SectionLabel">FALE COM A GENTE</span>
+                <h1>Vamos conversar?</h1>
+                <p>Quer fazer parte da rede ou tirar uma dúvida? Envie sua mensagem ou use nossos contatos fictícios de demonstração.</p>
+            </section>
+
+            <section class="ContactLayout">
+                <div class="ContactDetails">
+                    <h2>Informações de contato</h2>
+                    <p class="ContactIntro">Estamos aqui para aproximar doadores e instituições de Natal/RN.</p>
+                    <address>
+                        <div class="ContactItem">
+                            <span class="ContactLabel">ENDEREÇO</span>
+                            <p>Rua das Palmeiras, 100<br>Lagoa Nova, Natal/RN</p>
+                        </div>
+                        <div class="ContactItem">
+                            <span class="ContactLabel">TELEFONE</span>
+                            <p><a href="tel:+558430000000">(84) 3000-0000</a></p>
+                        </div>
+                        <div class="ContactItem">
+                            <span class="ContactLabel">E-MAIL</span>
+                            <p><a href="mailto:contato@alimentae.example">contato@alimentae.example</a></p>
+                        </div>
+                    </address>
+                    <p class="ContactDisclaimer">Informações fictícias utilizadas apenas para apresentação do projeto.</p>
+                </div>
+
+                <section class="ContactFormCard" aria-labelledby="contact-form-heading">
+                    <h2 id="contact-form-heading">Envie uma mensagem</h2>
+                    <p class="ContactIntro">Preencha os campos abaixo. Este formulário é demonstrativo e não envia dados a um servidor.</p>
+                    <form class="ContactForm" action="#" method="get">
+                        <div class="FormField">
+                            <label for="contact-name">Nome</label>
+                            <input type="text" id="contact-name" name="nome" autocomplete="name" required>
+                        </div>
+                        <div class="FormField">
+                            <label for="contact-email">E-mail</label>
+                            <input type="email" id="contact-email" name="email" autocomplete="email" required>
+                        </div>
+                        <div class="FormField">
+                            <label for="contact-message">Mensagem</label>
+                            <textarea id="contact-message" name="mensagem" rows="5" required></textarea>
+                        </div>
+                        <button class="SignupButton" type="submit">Enviar mensagem</button>
+                        <p class="FormFeedback" role="status" aria-live="polite" hidden>
+                            Obrigado! Esta demonstração não enviou seus dados.
+                        </p>
+                    </form>
+                </section>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText"><h5>Alimenta<span>ê</span></h5><p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p></div>
+                <div class="Stats"><p><span><b>42</b></span><br>estabelecimentos parceiros</p><p><span><b>18</b></span><br>instituições atendidas</p></div>
+            </div>
+            <div class="footerBottom"><p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p><p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p></div>
+        </footer>
+    </div>
+    <script>
+        const contactForm = document.querySelector(".ContactForm");
+        const contactFeedback = document.querySelector(".FormFeedback");
+
+        contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            contactForm.reset();
+            contactFeedback.hidden = false;
+        });
+    </script>
+</body>
+</html>

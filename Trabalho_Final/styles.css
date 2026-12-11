@@ -1,14 +1,51 @@
 @font-face { font-family: "Zolla"; src: url('./Zolla.ttf'); }
 :root {
-    --primary-bg-color: #FFFEFA;
-    --primary-btn-bg-color: #198754;
-    --primary-text-color: #0e4e30;
-    --primary-text-color-contrast: #ef9b22;
-    --secondary-text-color-contrast: #f1c055;
-    --primary-card-bg: #174F37;
-    --secondary-card-bg: #ffffff1a;
-    --primary-card-caption: #a5c3b3;
-    --primary-border-color: #dbdbdb44;
+    --palette-olive: #198754;
+    --palette-dark-olive: #0e4e30;
+    --palette-white: #FFFEFA;
+    --palette-purple: #d471df;
+    --palette-orange: #ef9b22;
+    --palette-gold: #f1c055;
+    --palette-blue: #263d9d;
+
+    --palette-white-10: #FFFEFA1A;
+    --palette-white-15: #FFFEFA24;
+    --palette-white-20: #FFFEFA35;
+    --palette-white-25: #FFFEFA40;
+    --palette-white-70: #FFFEFAB3;
+    --palette-olive-05: #1987540D;
+    --palette-olive-08: #19875414;
+    --palette-olive-10: #1987541A;
+    --palette-olive-20: #19875433;
+    --palette-olive-40: #19875466;
+    --palette-orange-12: #ef9b221F;
+    --palette-gold-15: #f1c05526;
+    --palette-blue-12: #263d9d1F;
+    --palette-dark-olive-04: #0e4e300A;
+    --palette-dark-olive-06: #0e4e3010;
+    --palette-dark-olive-66: #0e4e30A8;
+
+    --brand-gradient: linear-gradient(135deg, var(--palette-dark-olive), var(--palette-olive));
+    --status-active-bg: var(--palette-olive-10);
+    --status-active-text: var(--palette-dark-olive);
+    --status-review-bg: var(--palette-blue-12);
+    --status-review-text: var(--palette-blue);
+    --status-pending-bg: var(--palette-gold-15);
+    --status-pending-text: var(--palette-dark-olive);
+    --status-inactive-bg: var(--palette-orange-12);
+    --status-inactive-text: var(--palette-dark-olive);
+
+    --primary-bg-color: var(--palette-white);
+    --primary-btn-bg-color: var(--palette-olive);
+    --primary-text-color: var(--palette-dark-olive);
+    --primary-text-color-contrast: var(--palette-orange);
+    --secondary-text-color-contrast: var(--palette-gold);
+    --primary-card-bg: var(--palette-dark-olive);
+    --secondary-card-bg: var(--palette-white-10);
+    --primary-card-caption: var(--palette-white-70);
+    --primary-border-color: var(--palette-olive-20);
+    --muted-text-color: var(--palette-dark-olive-66);
+    --soft-surface-color: var(--palette-olive-05);
 }
 
 
@@ -38,7 +75,7 @@ body {
     align-items: center;
     justify-content: space-around;
 
-    color: #50695c;
+    color: var(--muted-text-color);
     border-bottom: solid var(--primary-border-color) 2px;
 }
 
@@ -54,25 +91,125 @@ body {
 .HeaderButtons {
     display: flex;
     align-items: center;
+    gap: 0.1rem;
     margin: 0;
-    
-    font-size: 1rem;
-    
-    background: none;
-    padding: 1rem;
-    border: none;
-    
-    cursor: pointer;
+    padding: 0;
+    font-size: 0.9rem;
 }
 
-.HeaderButtons a {
-    padding: 1rem;
+.HeaderButtons > a,
+.NavDropdownToggle {
+    display: block;
+    padding: 0.75rem 0.55rem;
     color: var(--primary-text-color);
     text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    background: none;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 180ms ease, border-color 180ms ease;
+}
+
+.HeaderButtons > a:hover,
+.NavDropdownToggle:hover,
+.HeaderButtons > a:focus-visible,
+.NavDropdownToggle:focus-visible {
+    color: var(--primary-text-color-contrast);
+}
+
+.HeaderButtons > a:focus-visible,
+.NavDropdownToggle:focus-visible,
+.NavDropdownCheck:focus-visible + .NavDropdownToggle,
+.Submenu a:focus-visible {
+    outline: 2px solid var(--primary-text-color-contrast);
+    outline-offset: 3px;
+}
+
+.NavDropdown {
+    position: relative;
+}
+
+.NavDropdownCheck {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.NavDropdownToggle span {
+    display: inline-block;
+    margin-left: 0.15rem;
+    font-size: 0.75rem;
+    transition: transform 180ms ease;
+}
+
+.NavDropdown:hover .NavDropdownToggle span,
+.NavDropdown:focus-within .NavDropdownToggle span,
+.NavDropdownCheck:checked + .NavDropdownToggle span {
+    transform: rotate(180deg);
+}
+
+.Submenu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    z-index: 20;
+    display: grid;
+    min-width: 240px;
+    padding: 0.5rem;
+    border: 1px solid var(--primary-border-color);
+    border-radius: 1rem;
+    background-color: var(--primary-bg-color);
+    box-shadow: 0 12px 30px var(--palette-dark-olive-06);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.35rem);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+}
+
+.NavDropdown:hover .Submenu,
+.NavDropdown:focus-within .Submenu,
+.NavDropdownCheck:checked ~ .Submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.Submenu a {
+    padding: 0.75rem;
+    border-radius: 0.65rem;
+    color: var(--primary-text-color);
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease;
+}
+
+.Submenu a:hover,
+.Submenu a[aria-current="page"] {
+    background-color: var(--palette-olive-10);
+    color: var(--primary-text-color);
+}
+
+.DonateButton a:hover,
+.DonateButton a:focus-visible {
+    background-color: var(--primary-card-bg);
+    transform: translateY(-1px);
 }
 
 .selectedPage {
-    border-bottom: solid var(--primary-text-color-contrast) 1px;
+    border-bottom-color: var(--primary-text-color-contrast) !important;
+}
+
+.Submenu a[aria-current="page"] {
+    font-weight: bold;
 }
 
 .header div {
@@ -85,7 +222,7 @@ body {
     font-size: 1.2rem;
     border-radius: 2rem;
     padding: 0.7rem 1.2rem;
-    color: white;
+    color: var(--palette-white);
     border: none;
     cursor: pointer;
 }
@@ -93,6 +230,26 @@ body {
 .DonateButton a {
     display: inline-block;
     text-decoration: none;
+}
+
+.UserInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--primary-text-color);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.UserAvatar {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--palette-olive-10);
+    color: var(--primary-text-color);
+    font-weight: bold;
 }
 
 .body {
@@ -143,14 +300,14 @@ body {
     align-items: center;
     gap: 0.6rem;
 
-    background-color: white;
+    background-color: var(--palette-white);
     border-radius: 3rem;
     padding: 0.5rem 1rem;
 
     width: fit-content;
 
     color: var(--primary-btn-bg-color);
-    box-shadow: 0px 0px 10px -5px rgba(0, 0, 0, 0.66);
+    box-shadow: 0px 0px 10px -5px var(--palette-dark-olive-66);
 }
 
 .connect svg {
@@ -205,7 +362,7 @@ body {
     flex-direction: column;
 
     background-color: var(--primary-card-bg);
-    color: white;
+    color: var(--palette-white);
 
     border-radius: 3rem;
     padding: 2.5rem;
@@ -266,14 +423,14 @@ body {
 .ImpactFooter {
     margin-top: auto;
 
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid var(--palette-white-20);
     padding-top: 1.25rem;
 
     display: flex;
     align-items: center;
     gap: 1rem;
 
-    color: #a9c7b8;
+    color: var(--primary-card-caption);
     font-size: 0.9rem;
 
     position: relative;
@@ -305,7 +462,7 @@ body {
     align-items: center;
     justify-content: space-between;
 
-    background-color: #f9b83e;
+    background-color: var(--palette-gold);
     color: var(--primary-text-color);
 
     border-radius: 2rem;
@@ -318,7 +475,7 @@ body {
     font-size: 0.75rem;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #657b55;
+    color: var(--muted-text-color);
 }
 
 .DonateText h2 {
@@ -336,7 +493,7 @@ body {
     flex-shrink: 0;
 
     background-color: var(--primary-card-bg);
-    color: white;
+    color: var(--palette-white);
 
     font-size: 1.8rem;
     text-decoration: none;
@@ -388,7 +545,7 @@ body {
 }
 
 .HowHeader > p {
-    color: #66756c;
+    color: var(--muted-text-color);
 
     font-size: 1rem;
     line-height: 1.7;
@@ -404,7 +561,7 @@ body {
 }
 
 .StepCard {
-    border: 1px solid #dce8df;
+    border: 1px solid var(--palette-olive-20);
     border-radius: 1.5rem;
 
     min-height: 200px;
@@ -420,8 +577,8 @@ body {
 
 
 .HighlightCard {
-    border-color: #b7dfca;
-    box-shadow: 0 10px 30px #174f3710;
+    border-color: var(--palette-olive-40);
+    box-shadow: 0 10px 30px var(--palette-dark-olive-06);
 }
 
 
@@ -440,7 +597,7 @@ body {
     height: 3rem;
 
     border-radius: 1rem;
-    background-color: #eaf4ed;
+    background-color: var(--palette-olive-08);
     color: var(--primary-btn-bg-color);
 
     display: flex;
@@ -466,14 +623,14 @@ body {
     font-size: 0.9rem;
     line-height: 1.5;
 
-    color: #78857c;
+    color: var(--muted-text-color);
     margin: 0;
 }
 
 .PartnerSection {
     grid-area: PartnerSection;
 
-    background-color: #f1f6f0;
+    background-color: var(--palette-olive-08);
     width: 100%;
 
     padding: 5rem 3rem;
@@ -484,7 +641,7 @@ body {
     max-width: 1400px;
     margin: 0 auto;
 
-    background-color: #f9b83e;
+    background-color: var(--palette-gold);
     border-radius: 2.5rem;
     padding: 3rem 2.5rem;
 
@@ -516,8 +673,8 @@ body {
 }
 
 .PartnerCategories span {
-    background-color: #ffffff40;
-    border: 1px solid #ffffff35;
+    background-color: var(--palette-white-25);
+    border: 1px solid var(--palette-white-20);
     border-radius: 2rem;
 
     padding: 0.85rem 1.3rem;
@@ -538,7 +695,7 @@ footer {
     width: 100%;
     padding: 0rem 17rem;
     background-color: var(--primary-card-bg);
-    color: white;
+    color: var(--palette-white);
 
 }
 
@@ -594,7 +751,7 @@ footer {
 
 .DonateButton .DonateButtonActive {
     background-color: var(--primary-card-bg);
-    box-shadow: 0 0 0 3px #b7dfca;
+    box-shadow: 0 0 0 3px var(--palette-olive-40);
 }
 
 .SignupSection {
@@ -625,7 +782,7 @@ footer {
 }
 
 .SignupIntro > p {
-    color: #66756c;
+    color: var(--muted-text-color);
 
     font-size: 1rem;
     line-height: 1.7;
@@ -635,7 +792,7 @@ footer {
 }
 
 .SignupBenefits {
-    background-color: #f9b83e;
+    background-color: var(--palette-gold);
     color: var(--primary-text-color);
 
     border-radius: 2rem;
@@ -646,7 +803,7 @@ footer {
     font-size: 0.75rem;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #657b55;
+    color: var(--muted-text-color);
 }
 
 .SignupBenefits ul {
@@ -676,7 +833,7 @@ footer {
     border-radius: 50%;
 
     background-color: var(--primary-card-bg);
-    color: white;
+    color: var(--palette-white);
 
     display: flex;
     align-items: center;
@@ -686,12 +843,12 @@ footer {
 }
 
 .SignupCard {
-    background-color: white;
-    border: 1px solid #dce8df;
+    background-color: var(--palette-white);
+    border: 1px solid var(--palette-olive-20);
     border-radius: 2.5rem;
 
     padding: 2.5rem;
-    box-shadow: 0 10px 30px #174f3710;
+    box-shadow: 0 10px 30px var(--palette-dark-olive-06);
 }
 
 .SignupCard h2 {
@@ -701,7 +858,7 @@ footer {
 }
 
 .SignupCardSubtitle {
-    color: #78857c;
+    color: var(--muted-text-color);
     font-size: 0.9rem;
     margin: 0.5rem 0 2rem;
 }
@@ -737,7 +894,7 @@ footer {
     color: var(--primary-text-color);
 
     background-color: var(--primary-bg-color);
-    border: 1px solid #dce8df;
+    border: 1px solid var(--palette-olive-20);
     border-radius: 1rem;
 
     padding: 0.85rem 1rem;
@@ -751,11 +908,11 @@ footer {
 .FormField select:focus {
     outline: none;
     border-color: var(--primary-btn-bg-color);
-    box-shadow: 0 0 0 3px #b7dfca;
+    box-shadow: 0 0 0 3px var(--palette-olive-40);
 }
 
 .FormHint {
-    color: #78857c;
+    color: var(--muted-text-color);
     font-size: 0.75rem;
 }
 
@@ -764,7 +921,7 @@ footer {
     align-items: flex-start;
     gap: 0.75rem;
 
-    color: #66756c;
+    color: var(--muted-text-color);
     font-size: 0.85rem;
     line-height: 1.5;
 
@@ -782,7 +939,7 @@ footer {
 
 .SignupButton {
     background-color: var(--primary-btn-bg-color);
-    color: white;
+    color: var(--palette-white);
 
     font: inherit;
     font-size: 1.1rem;
@@ -803,14 +960,692 @@ footer {
 
 .SignupButton:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px #b7dfca;
+    box-shadow: 0 0 0 3px var(--palette-olive-40);
 }
 
 .SignupNotice {
-    color: #78857c;
+    color: var(--muted-text-color);
     font-size: 0.8rem;
     text-align: center;
     margin: 0;
+}
+
+/* Informational pages */
+
+.InfoPage {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4rem 3rem 5rem;
+}
+
+.PageButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.3rem;
+    border-radius: 2rem;
+    background-color: var(--primary-btn-bg-color);
+    color: var(--palette-white);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.PageButton span,
+.CalloutLink span {
+    font-size: 1.25rem;
+}
+
+.PageButton:hover,
+.PageButton:focus-visible {
+    background-color: var(--primary-card-bg);
+}
+
+.PageButton:focus-visible,
+.CalloutLink:focus-visible {
+    outline: 3px solid var(--palette-olive-40);
+    outline-offset: 3px;
+}
+
+.HighlightLabel {
+    color: var(--secondary-text-color-contrast);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.CalloutLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-shrink: 0;
+    padding: 1rem 1.4rem;
+    border-radius: 2rem;
+    background-color: var(--primary-card-bg);
+    color: var(--palette-white);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.CalloutLink:hover {
+    background-color: var(--primary-btn-bg-color);
+}
+
+.HowIntro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3.5rem;
+    border-radius: 2.5rem;
+    background-color: var(--primary-card-bg);
+}
+
+.HowIntro .SectionLabel {
+    color: var(--secondary-text-color-contrast);
+}
+
+.HowIntro h1,
+.PartnersHero h1,
+.AboutHero h1 {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--primary-text-color);
+    font-size: 3.25rem;
+    line-height: 1.15;
+}
+
+.HowIntro h1 {
+    color: var(--palette-white);
+}
+
+.HowIntroContent > p,
+.PartnersHeroCopy > p,
+.AboutHeroCopy > p {
+    max-width: 620px;
+    margin: 0 0 2rem;
+    color: var(--muted-text-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.HowIntroContent > p {
+    color: var(--primary-card-caption);
+}
+
+.HowIntro .PageButton,
+.PartnerCta .CalloutLink {
+    background-color: var(--palette-gold);
+    color: var(--primary-text-color);
+}
+
+.HowIntro .PageButton:hover,
+.PartnerCta .CalloutLink:hover {
+    background-color: var(--palette-white);
+}
+
+.HowRoute {
+    padding: 2rem;
+    border-radius: 1.75rem;
+    background-color: var(--palette-white-10);
+    color: var(--palette-white);
+}
+
+.HowRouteLabel {
+    color: var(--secondary-text-color-contrast);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.HowRoute ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.HowRoute li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--palette-white-15);
+}
+
+.HowRoute li:last-child {
+    border-bottom: 0;
+}
+
+.HowRoute li span {
+    color: var(--secondary-text-color-contrast);
+    font-size: 0.8rem;
+}
+
+.ProcessSection {
+    padding: 5rem 0;
+}
+
+.ProcessHeading {
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+}
+
+.ProcessHeading h2,
+.PartnerSectionIntro h2,
+.AboutPrinciplesHeading h2 {
+    margin: 0.75rem 0 0;
+    color: var(--primary-text-color);
+    font-size: 2.5rem;
+    line-height: 1.25;
+}
+
+.ProcessSteps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.ProcessCard {
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--palette-olive-20);
+}
+
+.ProcessNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background-color: var(--palette-gold);
+    color: var(--primary-text-color);
+    font-weight: bold;
+}
+
+.ProcessCard h3 {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--primary-text-color);
+    font-size: 1.25rem;
+}
+
+.ProcessCard p,
+.SafetyPanel p {
+    margin: 0;
+    color: var(--muted-text-color);
+    line-height: 1.7;
+}
+
+.SafetyPanel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 3rem;
+    border-radius: 2rem;
+    background-color: var(--palette-olive-08);
+}
+
+.SafetyPanel > div {
+    max-width: 600px;
+}
+
+.SafetyPanel h2 {
+    margin: 0.75rem 0;
+    color: var(--primary-text-color);
+    font-size: 2rem;
+}
+
+.SafetyPanel ul {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 260px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.SafetyPanel li {
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--palette-white);
+    color: var(--primary-text-color);
+}
+
+.PartnersHero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3.5rem;
+    border-radius: 2.5rem;
+    background-color: var(--palette-gold);
+}
+
+.PartnersHero h1 {
+    max-width: 700px;
+}
+
+.PartnersHeroCopy > p {
+    color: var(--muted-text-color);
+}
+
+.PartnersHero .PageButton {
+    background-color: var(--primary-card-bg);
+}
+
+.PartnersHero .PageButton:hover {
+    background-color: var(--primary-btn-bg-color);
+}
+
+.PartnerQuote {
+    padding: 2.5rem;
+    border-radius: 2rem;
+    background-color: var(--primary-card-bg);
+    color: var(--palette-white);
+}
+
+.PartnerQuote .HighlightLabel {
+    display: block;
+}
+
+.PartnerQuote p {
+    margin: 2rem 0;
+    color: var(--palette-white);
+    font-size: 2rem;
+    line-height: 1.35;
+}
+
+.PartnerQuote strong {
+    color: var(--secondary-text-color-contrast);
+}
+
+.PartnerLocation {
+    display: block;
+    padding-top: 1rem;
+    border-top: 1px solid var(--palette-white-15);
+    color: var(--primary-card-caption);
+    font-size: 0.85rem;
+}
+
+.PartnerTypesSection {
+    padding: 5rem 0;
+}
+
+.PartnerSectionIntro {
+    max-width: 700px;
+    margin-bottom: 2rem;
+}
+
+.PartnerTypeGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.PartnerType {
+    min-height: 200px;
+    padding: 1.75rem;
+    border-top: 3px solid var(--palette-olive-40);
+    border-radius: 0 0 1rem 1rem;
+    background-color: var(--palette-white);
+    box-shadow: 0 10px 30px var(--palette-dark-olive-04);
+}
+
+.PartnerType > span {
+    color: var(--primary-btn-bg-color);
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.PartnerType h3 {
+    margin: 1.5rem 0 0.6rem;
+    color: var(--primary-text-color);
+    font-size: 1.2rem;
+}
+
+.PartnerType p {
+    margin: 0;
+    color: var(--muted-text-color);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.PartnerTypeReceiver {
+    border-top-color: var(--palette-gold);
+    background-color: var(--palette-olive-05);
+}
+
+.PartnerCta,
+.AboutCta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem;
+    border-radius: 2.5rem;
+    background-color: var(--primary-card-bg);
+    color: var(--palette-white);
+}
+
+.PartnerCta h2,
+.AboutCta h2 {
+    margin: 0.75rem 0;
+    color: var(--palette-white);
+    font-size: 2rem;
+    line-height: 1.3;
+}
+
+.PartnerCta p,
+.AboutCta p {
+    max-width: 700px;
+    margin: 0;
+    color: var(--primary-card-caption);
+    line-height: 1.6;
+}
+
+.AboutHero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 2rem 0 4rem;
+}
+
+.AboutHero h1 {
+    max-width: 700px;
+}
+
+.AboutImage {
+    position: relative;
+    height: 440px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 2.5rem;
+}
+
+.AboutImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.AboutImage figcaption {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background-color: var(--primary-card-bg);
+    color: var(--palette-white);
+    font-weight: bold;
+}
+
+.AboutStory {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 3rem;
+    border-radius: 2.5rem;
+    background-color: var(--primary-card-bg);
+}
+
+.AboutStory .HighlightLabel {
+    color: var(--secondary-text-color-contrast);
+}
+
+.AboutStory h2 {
+    margin: 0.75rem 0 0;
+    color: var(--palette-white);
+    font-size: 2.25rem;
+    line-height: 1.3;
+}
+
+.AboutStory > p {
+    margin: 0;
+    color: var(--primary-card-caption);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.AboutPrinciples {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 4rem;
+    padding: 5rem 0;
+}
+
+.AboutPrinciplesHeading h2 {
+    max-width: 440px;
+}
+
+.AboutPrincipleList article {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--palette-olive-20);
+}
+
+.AboutPrincipleList article:first-child {
+    padding-top: 0;
+}
+
+.AboutPrincipleList article > span {
+    color: var(--primary-text-color-contrast);
+    font-weight: bold;
+}
+
+.AboutPrincipleList h3 {
+    margin: 0 0 0.4rem;
+    color: var(--primary-text-color);
+}
+
+.AboutPrincipleList p {
+    margin: 0;
+    color: var(--muted-text-color);
+    line-height: 1.6;
+}
+
+.AboutCta {
+    background-color: var(--palette-gold);
+    color: var(--primary-text-color);
+}
+
+.AboutCta .HighlightLabel {
+    color: var(--muted-text-color);
+}
+
+.AboutCta h2 {
+    color: var(--primary-text-color);
+}
+
+.AboutCta p {
+    color: var(--muted-text-color);
+}
+
+.AboutCta .CalloutLink {
+    background-color: var(--primary-card-bg);
+}
+
+.siteFooter {
+    padding-right: max(3rem, calc((100% - 1400px) / 2));
+    padding-left: max(3rem, calc((100% - 1400px) / 2));
+}
+
+@media (max-width: 900px) {
+    .HowIntro,
+    .PartnersHero {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 2rem;
+        padding: 2.5rem;
+    }
+
+    .AboutHero {
+        gap: 2rem;
+    }
+
+    .HowIntro h1,
+    .PartnersHero h1,
+    .AboutHero h1 {
+        font-size: 2.7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .InnerPageHeader {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .InnerPageHeader .HeaderButtons {
+        order: 3;
+        width: 100%;
+        padding: 0;
+        flex-wrap: wrap;
+    }
+
+    .InnerPageHeader .HeaderButtons a {
+        padding: 0.6rem 0.75rem 0.6rem 0;
+        white-space: nowrap;
+    }
+
+    .InnerPageHeader .DonateButton a {
+        font-size: 1rem;
+    }
+
+    .InfoPage {
+        padding: 3rem 1.5rem;
+    }
+
+    .HowIntro,
+    .PartnersHero,
+    .AboutHero,
+    .AboutStory,
+    .AboutPrinciples {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .HowIntro,
+    .PartnersHero {
+        padding: 2rem;
+    }
+
+    .HowIntro h1,
+    .PartnersHero h1,
+    .AboutHero h1 {
+        font-size: 2.4rem;
+    }
+
+    .ProcessHeading h2,
+    .PartnerSectionIntro h2,
+    .AboutPrinciplesHeading h2 {
+        font-size: 2rem;
+    }
+
+    .ProcessSteps {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .SafetyPanel,
+    .PartnerCta,
+    .AboutCta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 2rem;
+    }
+
+    .PartnerTypeGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .AboutHero {
+        padding-top: 0;
+    }
+
+    .AboutImage {
+        height: 340px;
+    }
+
+    .AboutStory {
+        padding: 2rem;
+    }
+
+    .AboutPrinciples {
+        padding: 3.5rem 0;
+    }
+
+    .siteFooter {
+        padding: 0 1.5rem;
+    }
+
+    .siteFooter .footerBody,
+    .siteFooter .footerBottom {
+        flex-direction: column;
+    }
+
+    .siteFooter .footerText p {
+        width: 100%;
+        font-size: 1.4rem;
+    }
+
+    .siteFooter .Stats {
+        width: 100%;
+    }
+
+    .siteFooter .Stats p {
+        padding: 1rem 1rem 2rem 0;
+    }
+
+    .siteFooter .footerBottom {
+        gap: 0.5rem;
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .siteFooter .footerBottom p {
+        margin: 0;
+    }
+}
+
+@media (max-width: 520px) {
+    .HowIntro h1,
+    .PartnersHero h1,
+    .AboutHero h1 {
+        font-size: 2.1rem;
+    }
+
+    .PartnerTypeGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .HowIntro,
+    .PartnersHero,
+    .SafetyPanel,
+    .PartnerCta,
+    .AboutStory,
+    .AboutCta {
+        padding: 1.5rem;
+    }
+
+    .AboutImage {
+        height: 280px;
+    }
+
+    .SafetyPanel h2,
+    .PartnerCta h2,
+    .AboutStory h2,
+    .AboutCta h2 {
+        font-size: 1.65rem;
+    }
 }
 
 @media (max-width: 768px) {
@@ -887,5 +1722,570 @@ footer {
 
     .SignupPage .footerBottom p {
         margin: 0;
+    }
+}
+
+/* Required registration and contact pages */
+
+.PortalHeader {
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+}
+
+.PortalHeader .HeaderButtons {
+    flex: 1;
+    justify-content: center;
+}
+
+.PortalHeader .DonateButton a,
+.PageButton,
+.CalloutLink,
+.SignupButton {
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.DataPage,
+.ContactPage {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 4rem 3rem 5rem;
+}
+
+.PageIntro {
+    max-width: 800px;
+    margin: 0 auto 2.5rem;
+}
+
+.PageIntro h1 {
+    margin: 0.75rem 0;
+    color: var(--primary-text-color);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+}
+
+.PageIntro > p {
+    max-width: 680px;
+    margin: 0;
+    color: var(--muted-text-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.TableSection {
+    padding: 2rem;
+    border: 1px solid var(--primary-border-color);
+    border-radius: 2rem;
+    background-color: var(--soft-surface-color);
+}
+
+.TableHeading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.TableHeading h2 {
+    margin: 0;
+    color: var(--primary-text-color);
+    font-size: 1.5rem;
+}
+
+.TableHeading p,
+.TableHint {
+    margin: 0.5rem 0 0;
+    color: var(--muted-text-color);
+    font-size: 0.9rem;
+}
+
+.TableResponsive {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--primary-border-color);
+    border-radius: 1rem;
+    background-color: var(--primary-bg-color);
+}
+
+.TableResponsive:focus-visible {
+    outline: 2px solid var(--primary-text-color-contrast);
+    outline-offset: 3px;
+}
+
+.DataTable {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.DataTable caption {
+    padding: 1rem 1.25rem;
+    color: var(--muted-text-color);
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.DataTable thead {
+    background-color: var(--primary-card-bg);
+    color: var(--palette-white);
+}
+
+.DataTable th,
+.DataTable td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--primary-border-color);
+    vertical-align: middle;
+}
+
+.DataTable thead th {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.DataTable tbody th {
+    color: var(--primary-text-color);
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.DataTable tbody td {
+    color: var(--muted-text-color);
+    font-size: 0.92rem;
+}
+
+.DataTable tbody tr:last-child th,
+.DataTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.DataTable tbody tr {
+    transition: background-color 160ms ease;
+}
+
+.DataTable tbody tr:hover {
+    background-color: var(--palette-olive-05);
+}
+
+.StatusBadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.StatusActive {
+    background-color: var(--status-active-bg);
+    color: var(--status-active-text);
+}
+
+.StatusReview {
+    background-color: var(--status-review-bg);
+    color: var(--status-review-text);
+}
+
+.StatusPending {
+    background-color: var(--status-pending-bg);
+    color: var(--status-pending-text);
+}
+
+.StatusInactive {
+    background-color: var(--status-inactive-bg);
+    color: var(--status-inactive-text);
+}
+
+.TableHint {
+    margin-top: 1rem;
+}
+
+.ContactPage .PageIntro {
+    max-width: 1400px;
+}
+
+.ContactLayout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.ContactDetails,
+.ContactFormCard {
+    padding: 2.5rem;
+    border-radius: 2rem;
+}
+
+.ContactDetails {
+    background: var(--brand-gradient);
+    color: var(--palette-white);
+}
+
+.ContactDetails h2,
+.ContactFormCard h2 {
+    margin: 0;
+    font-size: 1.65rem;
+}
+
+.ContactIntro {
+    margin: 0.75rem 0 2rem;
+    color: var(--muted-text-color);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.ContactDetails .ContactIntro,
+.ContactDetails address,
+.ContactDetails address a,
+.ContactDisclaimer {
+    color: var(--primary-card-caption);
+}
+
+.ContactDetails address {
+    display: grid;
+    gap: 1.25rem;
+    font-style: normal;
+}
+
+.ContactItem {
+    padding-top: 1rem;
+    border-top: 1px solid var(--palette-white-15);
+}
+
+.ContactLabel {
+    color: var(--secondary-text-color-contrast);
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+}
+
+.ContactItem p {
+    margin: 0.5rem 0 0;
+    line-height: 1.6;
+}
+
+.ContactItem a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.ContactItem a:hover,
+.ContactItem a:focus-visible {
+    color: var(--palette-white);
+}
+
+.ContactDisclaimer {
+    margin: 2rem 0 0;
+    font-size: 0.78rem;
+}
+
+.ContactFormCard {
+    border: 1px solid var(--primary-border-color);
+    background-color: var(--soft-surface-color);
+}
+
+.ContactForm {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.ContactForm .FormField textarea {
+    width: 100%;
+    min-height: 8rem;
+    resize: vertical;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--primary-text-color);
+    background-color: var(--primary-bg-color);
+    border: 1px solid var(--primary-border-color);
+    border-radius: 1rem;
+    padding: 0.85rem 1rem;
+}
+
+.ContactForm .FormField input {
+    background-color: var(--primary-bg-color);
+}
+
+.ContactForm .FormField input:focus,
+.ContactForm .FormField textarea:focus {
+    outline: none;
+    border-color: var(--primary-btn-bg-color);
+    box-shadow: 0 0 0 3px var(--palette-olive-40);
+}
+
+.ContactForm .SignupButton {
+    width: fit-content;
+}
+
+.FormFeedback {
+    margin: 0;
+    color: var(--primary-text-color);
+    font-weight: bold;
+}
+
+.AboutPrincipleList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.AboutPrincipleList li {
+    border-bottom: 1px solid var(--primary-border-color);
+}
+
+.AboutPrincipleList article {
+    border-bottom: 0;
+}
+
+.AboutPrincipleList li:first-child article {
+    padding-top: 0;
+}
+
+@media (max-width: 1100px) {
+    .PortalHeader {
+        flex-wrap: wrap;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .PortalHeader .HeaderButtons {
+        order: 4;
+        flex-basis: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 900px) {
+    .Hero {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+    .bodyText p {
+        font-size: 3.25rem;
+        width: 100%;
+    }
+
+    .Impact {
+        padding: 2rem;
+    }
+
+    .ImpactNumber h1 {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .PortalHeader {
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+    }
+
+    .PortalHeader .logo {
+        font-size: 1.7rem;
+    }
+
+    .PortalHeader .HeaderButtons {
+        justify-content: flex-start;
+        gap: 0.15rem;
+    }
+
+    .HeaderButtons > a,
+    .NavDropdownToggle {
+        padding: 0.65rem 0.45rem;
+        font-size: 0.85rem;
+    }
+
+    .PortalHeader .DonateButton a {
+        font-size: 0.95rem;
+    }
+
+    .UserInfo {
+        font-size: 0.75rem;
+    }
+
+    .Hero {
+        grid-template-areas:
+            "bodyText"
+            "imgSlider"
+            "Impact"
+            "DonateNow";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        margin: 2.5rem auto 3rem;
+        padding: 0 1.5rem;
+    }
+
+    .bodyText p {
+        font-size: clamp(2.4rem, 8vw, 3.5rem);
+    }
+
+    .ImgSlider {
+        min-height: 300px;
+    }
+
+    .Impact {
+        min-height: 270px;
+    }
+
+    .HowItWorks {
+        padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .HowHeader {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .HowHeader h2 {
+        font-size: 2.2rem;
+    }
+
+    .Steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .PartnerSection {
+        padding: 3rem 1.5rem;
+    }
+
+    .PartnerBanner {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+    }
+
+    .PartnerCategories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .HomeContent + footer {
+        padding: 0 1.5rem;
+    }
+
+    .HomeContent + footer .footerBody,
+    .HomeContent + footer .footerBottom {
+        flex-direction: column;
+    }
+
+    .HomeContent + footer .footerText p {
+        width: 100%;
+        font-size: 1.4rem;
+    }
+
+    .HomeContent + footer .Stats {
+        width: 100%;
+    }
+
+    .HomeContent + footer .Stats p {
+        padding: 1rem 1rem 2rem 0;
+    }
+
+    .HomeContent + footer .footerBottom {
+        gap: 0.5rem;
+        padding: 1.5rem 0 2.5rem;
+    }
+
+    .DataPage,
+    .ContactPage {
+        padding: 3rem 1.5rem;
+    }
+
+    .TableSection {
+        padding: 1.25rem;
+    }
+
+    .TableHeading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ContactLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .ContactDetails,
+    .ContactFormCard {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .PortalHeader {
+        gap: 0.45rem;
+    }
+
+    .PortalHeader .HeaderButtons {
+        flex-wrap: wrap;
+    }
+
+    .HeaderButtons > a,
+    .NavDropdownToggle {
+        padding: 0.55rem 0.35rem;
+        font-size: 0.8rem;
+    }
+
+    .Submenu {
+        min-width: min(240px, calc(100vw - 2rem));
+    }
+
+    .bodyText p {
+        font-size: 2.25rem;
+    }
+
+    .connect h5 {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+    }
+
+    .ImgSlider {
+        min-height: 230px;
+    }
+
+    .ImpactNumber h1 {
+        font-size: 3rem;
+    }
+
+    .DonateNow {
+        padding: 1.5rem;
+    }
+
+    .HowHeader h2 {
+        font-size: 1.8rem;
+    }
+
+    .Steps {
+        grid-template-columns: 1fr;
+    }
+
+    .PartnerBanner {
+        padding: 1.5rem;
+    }
+
+    .PartnerCategories {
+        grid-template-columns: 1fr;
+    }
+
+    .TableHeading .PageButton {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ContactDetails,
+    .ContactFormCard {
+        padding: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }

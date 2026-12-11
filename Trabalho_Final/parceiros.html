@@ -1,28 +1,120 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alimentaê</title>
+    <title>Parceiros | Alimentaê</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="main">
-        <header class="header">
+        <header class="header PortalHeader">
             <div class="logo">
                 <p><b>Alimentaê</b></p>
             </div>
-            <div class="HeaderButtons">
+            <nav class="HeaderButtons" aria-label="Navegação principal">
                 <a href="index.html">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
                 <a href="comoFunciona.html">Como funciona</a>
-                <a href="parceiros.html" class="selectedPage">Parceiros</a>
+                <a href="parceiros.html" class="selectedPage" aria-current="page">Parceiros</a>
                 <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo">
+                <span class="UserAvatar" aria-hidden="true">V</span>
+                <span class="UserName">Visitante</span>
             </div>
             <div class="DonateButton">
                 <a href="cadastro.html">Quero doar →</a>
             </div>
         </header>
+
+        <main class="InfoPage PartnersPage">
+            <section class="PartnersHero">
+                <div class="PartnersHeroCopy">
+                    <span class="SectionLabel">UMA REDE QUE ALIMENTA</span>
+                    <h1>Seu excedente pode fazer a diferença na nossa cidade.</h1>
+                    <p>
+                        Quando estabelecimentos e instituições se conectam, alimentos
+                        próprios para consumo encontram um novo destino em Natal/RN.
+                    </p>
+                    <a class="PageButton" href="cadastro.html">Seja um parceiro <span>→</span></a>
+                </div>
+                <aside class="PartnerQuote">
+                    <span class="HighlightLabel">PARCERIA COM PROPÓSITO</span>
+                    <p>Mais alimento aproveitado.<br><strong>Menos desperdício.</strong></p>
+                    <span class="PartnerLocation">Uma rede local, feita em Natal/RN</span>
+                </aside>
+            </section>
+
+            <section class="PartnerTypesSection">
+                <div class="PartnerSectionIntro">
+                    <span class="SectionLabel">QUEM PODE PARTICIPAR</span>
+                    <h2>Todo alimento bem cuidado pode abrir novos caminhos.</h2>
+                </div>
+                <div class="PartnerTypeGrid">
+                    <article class="PartnerType">
+                        <span>PARA COMPARTILHAR</span>
+                        <h3>Supermercados</h3>
+                        <p>Compartilhe produtos próprios para consumo que não serão comercializados a tempo.</p>
+                    </article>
+                    <article class="PartnerType">
+                        <span>PARA COMPARTILHAR</span>
+                        <h3>Padarias</h3>
+                        <p>Dê um novo destino a pães e outros alimentos disponíveis ao fim do dia.</p>
+                    </article>
+                    <article class="PartnerType">
+                        <span>PARA COMPARTILHAR</span>
+                        <h3>Restaurantes</h3>
+                        <p>Conecte alimentos excedentes, armazenados com segurança, a instituições parceiras.</p>
+                    </article>
+                    <article class="PartnerType">
+                        <span>PARA COMPARTILHAR</span>
+                        <h3>Hortifrutis</h3>
+                        <p>Ajude frutas, verduras e legumes próprios para consumo a chegarem a mais pessoas.</p>
+                    </article>
+                    <article class="PartnerType PartnerTypeReceiver">
+                        <span>PARA RECEBER DOAÇÕES</span>
+                        <h3>Instituições sociais</h3>
+                        <p>Faça parte da rede que recebe e direciona doações para a comunidade.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="PartnerCta">
+                <div>
+                    <span class="HighlightLabel">VAMOS JUNTOS?</span>
+                    <h2>Uma parceria começa com um primeiro contato.</h2>
+                    <p>Cadastre-se para compartilhar sua disponibilidade e ajudar a fortalecer essa rede local.</p>
+                </div>
+                <a class="CalloutLink" href="cadastro.html">Quero participar <span>→</span></a>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText">
+                    <h5>Alimenta<span>ê</span></h5>
+                    <p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p>
+                </div>
+                <div class="Stats">
+                    <p><span><b>42</b></span><br>estabelecimentos parceiros</p>
+                    <p><span><b>18</b></span><br>instituições atendidas</p>
+                </div>
+            </div>
+            <div class="footerBottom">
+                <p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p>
+                <p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p>
+            </div>
+        </footer>
     </div>
-    
 </body>
 </html>

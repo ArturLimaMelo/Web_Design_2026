@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de doadores | Alimentaê</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main">
+        <header class="header PortalHeader">
+            <div class="logo"><p><b>Alimentaê</b></p></div>
+            <nav class="HeaderButtons" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle selectedPage" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html" aria-current="page">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
+                <a href="comoFunciona.html">Como funciona</a>
+                <a href="parceiros.html">Parceiros</a>
+                <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo"><span class="UserAvatar" aria-hidden="true">V</span><span class="UserName">Visitante</span></div>
+            <div class="DonateButton"><a href="cadastro.html">Quero doar →</a></div>
+        </header>
+
+        <main class="DataPage">
+            <section class="PageIntro">
+                <span class="SectionLabel">CADASTROS DA REDE</span>
+                <h1>Estabelecimentos doadores</h1>
+                <p>Acompanhe os negócios cadastrados para compartilhar alimentos próprios para consumo.</p>
+            </section>
+            <section class="TableSection" aria-labelledby="donor-table-heading">
+                <div class="TableHeading">
+                    <div>
+                        <h2 id="donor-table-heading">Registros de estabelecimentos</h2>
+                        <p>Dados fictícios para demonstração do portal.</p>
+                    </div>
+                    <a class="PageButton" href="cadastro.html">Cadastrar doador <span>→</span></a>
+                </div>
+                <div class="TableResponsive" role="region" aria-label="Tabela de estabelecimentos doadores" tabindex="0">
+                    <table class="DataTable">
+                        <caption>Estabelecimentos doadores cadastrados e seus estados.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Estabelecimento</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Bairro</th>
+                                <th scope="col">Data do cadastro</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Mercado Boa Praça</th>
+                                <td>Supermercado</td>
+                                <td>Alecrim</td>
+                                <td>05/12/2026</td>
+                                <td><span class="StatusBadge StatusActive">Ativo</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Padaria Pão Quentinho</th>
+                                <td>Padaria</td>
+                                <td>Tirol</td>
+                                <td>09/12/2026</td>
+                                <td><span class="StatusBadge StatusReview">Em análise</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Hortifruti Potiguar</th>
+                                <td>Hortifruti</td>
+                                <td>Lagoa Nova</td>
+                                <td>10/12/2026</td>
+                                <td><span class="StatusBadge StatusActive">Ativo</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Restaurante Sabor da Praça</th>
+                                <td>Restaurante</td>
+                                <td>Cidade Alta</td>
+                                <td>02/12/2026</td>
+                                <td><span class="StatusBadge StatusPending">Pendente</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Supermercado Viver Bem</th>
+                                <td>Supermercado</td>
+                                <td>Ponta Negra</td>
+                                <td>29/11/2026</td>
+                                <td><span class="StatusBadge StatusInactive">Inativo</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="TableHint">No celular, deslize a tabela horizontalmente para consultar todas as colunas.</p>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText"><h5>Alimenta<span>ê</span></h5><p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p></div>
+                <div class="Stats"><p><span><b>42</b></span><br>estabelecimentos parceiros</p><p><span><b>18</b></span><br>instituições atendidas</p></div>
+            </div>
+            <div class="footerBottom"><p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p><p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p></div>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de doações | Alimentaê</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main">
+        <header class="header PortalHeader">
+            <div class="logo"><p><b>Alimentaê</b></p></div>
+            <nav class="HeaderButtons" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <div class="NavDropdown">
+                    <input class="NavDropdownCheck" type="checkbox" id="nav-cadastros">
+                    <label class="NavDropdownToggle selectedPage" for="nav-cadastros">Cadastros <span aria-hidden="true">⌄</span></label>
+                    <div class="Submenu">
+                        <a href="cadastro1.html">Estabelecimentos doadores</a>
+                        <a href="cadastro2.html" aria-current="page">Doações</a>
+                        <a href="cadastro3.html">Instituições atendidas</a>
+                    </div>
+                </div>
+                <a href="comoFunciona.html">Como funciona</a>
+                <a href="parceiros.html">Parceiros</a>
+                <a href="sobreNos.html">Sobre nós</a>
+                <a href="contato.html">Contato</a>
+            </nav>
+            <div class="UserInfo"><span class="UserAvatar" aria-hidden="true">V</span><span class="UserName">Visitante</span></div>
+            <div class="DonateButton"><a href="cadastro.html">Quero doar →</a></div>
+        </header>
+
+        <main class="DataPage">
+            <section class="PageIntro">
+                <span class="SectionLabel">CADASTROS DA REDE</span>
+                <h1>Doações de alimentos</h1>
+                <p>Consulte as doações registradas e acompanhe a etapa de cada entrega.</p>
+            </section>
+            <section class="TableSection" aria-labelledby="donation-table-heading">
+                <div class="TableHeading">
+                    <div>
+                        <h2 id="donation-table-heading">Registros de doações</h2>
+                        <p>Dados fictícios para demonstração do portal.</p>
+                    </div>
+                    <a class="PageButton" href="cadastro.html">Oferecer alimentos <span>→</span></a>
+                </div>
+                <div class="TableResponsive" role="region" aria-label="Tabela de doações de alimentos" tabindex="0">
+                    <table class="DataTable">
+                        <caption>Doações registradas, quantidades e estados de retirada.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Alimento</th>
+                                <th scope="col">Doador</th>
+                                <th scope="col">Quantidade</th>
+                                <th scope="col">Retirada prevista</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Pães variados</th>
+                                <td>Padaria Pão Quentinho</td>
+                                <td>35 unidades</td>
+                                <td>10/12/2026 · 18h</td>
+                                <td><span class="StatusBadge StatusActive">Confirmada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Frutas da estação</th>
+                                <td>Hortifruti Potiguar</td>
+                                <td>18 kg</td>
+                                <td>11/12/2026 · 9h</td>
+                                <td><span class="StatusBadge StatusReview">Aguardando retirada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Legumes frescos</th>
+                                <td>Mercado Boa Praça</td>
+                                <td>12 kg</td>
+                                <td>11/12/2026 · 14h</td>
+                                <td><span class="StatusBadge StatusPending">Em triagem</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Refeições embaladas</th>
+                                <td>Restaurante Sabor da Praça</td>
+                                <td>20 porções</td>
+                                <td>12/12/2026 · 16h</td>
+                                <td><span class="StatusBadge StatusActive">Confirmada</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Alimentos não perecíveis</th>
+                                <td>Supermercado Viver Bem</td>
+                                <td>24 itens</td>
+                                <td>A combinar</td>
+                                <td><span class="StatusBadge StatusInactive">Suspensa</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="TableHint">No celular, deslize a tabela horizontalmente para consultar todas as colunas.</p>
+            </section>
+        </main>
+
+        <footer class="siteFooter">
+            <div class="footerBody">
+                <div class="footerText"><h5>Alimenta<span>ê</span></h5><p>Menos desperdício. Mais comida na mesa. Mais cuidado com Natal.</p></div>
+                <div class="Stats"><p><span><b>42</b></span><br>estabelecimentos parceiros</p><p><span><b>18</b></span><br>instituições atendidas</p></div>
+            </div>
+            <div class="footerBottom"><p>© 2026 Alimentaê. Feito com cuidado em Natal/RN.</p><p>Alimentos próprios para consumo, compartilhados com responsabilidade.</p></div>
+        </footer>
+    </div>
+</body>
+</html>
