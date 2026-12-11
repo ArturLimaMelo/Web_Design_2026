@@ -80,8 +80,19 @@ body {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     font-size: 2rem;
     font-family: "Zolla", Manrope, sans-serif;
+}
+
+.BrandLogoMark {
+    display: block;
+    width: 4.5rem;
+    height: 3.18rem;
+    flex: none;
+    object-fit: contain;
 }
 
 .logo p {
@@ -700,6 +711,9 @@ footer {
 }
 
 .footerText h5 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     padding: 2rem 0rem 0rem 0rem;
     font-size: 2rem;
     margin-bottom: 1.5rem;
@@ -2086,6 +2100,11 @@ footer {
 
     .PortalHeader .logo {
         font-size: 1.7rem;
+    }
+
+    .PortalHeader .BrandLogoMark {
+        width: 3.825rem;
+        height: 2.7rem;
     }
 
     .PortalHeader .HeaderButtons {
